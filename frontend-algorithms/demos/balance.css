@@ -1,0 +1,27 @@
+/* Algorithm 15: text balancing */
+.balance-controls { margin-bottom: 18px; display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); gap: 12px; }
+.balance-controls label { min-width: 0; display: grid; gap: 7px; color: var(--muted); font-size: .68rem; font-weight: 750; letter-spacing: .08em; text-transform: uppercase; }
+.balance-controls input[type="text"] { width: 100%; min-width: 0; height: 46px; padding: 0 13px; border: 1px solid var(--line); border-radius: 10px; background: var(--cream); color: var(--ink); font-size: .9rem; letter-spacing: 0; text-transform: none; }
+.balance-controls input[type="text"]:focus { border-color: var(--ink); box-shadow: 0 0 0 3px rgba(17, 26, 24, 0.08); }
+.balance-controls input[type="range"] { width: 100%; accent-color: var(--ink); }
+.balance-controls output { color: var(--ink); letter-spacing: 0; text-transform: none; }
+
+.balance-panels { display: grid; gap: 14px; }
+.balance-panel { min-width: 0; padding: 14px 16px 16px; border: 1px solid var(--line); border-radius: 14px; background: var(--cream); }
+.balance-panel-label { margin: 0 0 10px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 12px; color: var(--muted); font-size: .63rem; font-weight: 750; letter-spacing: .1em; text-transform: uppercase; }
+.balance-panel-label span:last-child { letter-spacing: 0; text-transform: none; font-weight: 600; }
+.balance-panel.is-highlight { border-color: var(--ink); }
+
+.balance-box { max-width: 100%; padding: 0; border-right: 1px dashed var(--line); }
+.balance-headline { margin: 0; font-family: Georgia, "Times New Roman", serif; font-size: clamp(1.4rem, 3.4vw, 2.1rem); font-weight: 400; line-height: 1.15; overflow-wrap: break-word; }
+.balance-headline .balance-search-wrapper { display: inline-block; vertical-align: top; }
+.balance-headline.is-native { text-wrap: balance; }
+
+.balance-bars { margin-top: 12px; display: grid; gap: 3px; }
+.balance-bar { height: 5px; border-radius: 3px; background: var(--ink); opacity: .75; }
+.balance-panel.is-highlight .balance-bar { background: #5e9205; opacity: 1; }
+.balance-summary { margin: 8px 0 0; color: var(--muted); font: .72rem/1.5 ui-monospace, SFMono-Regular, Menlo, monospace; }
+
+@media (max-width: 720px) {
+  .balance-controls { grid-template-columns: 1fr; }
+}

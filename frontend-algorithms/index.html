@@ -1,0 +1,919 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="A tiny interactive gallery of useful frontend algorithms." />
+    <title>Frontend Algorithms</title>
+    <link rel="stylesheet" href="styles.css" />
+    <!-- DEMOS:CSS:START -->
+    <link rel="stylesheet" href="demos/lis.css" />
+    <link rel="stylesheet" href="demos/myers.css" />
+    <link rel="stylesheet" href="demos/bezier.css" />
+    <link rel="stylesheet" href="demos/popover.css" />
+    <link rel="stylesheet" href="demos/rdp.css" />
+    <link rel="stylesheet" href="demos/slicing.css" />
+    <link rel="stylesheet" href="demos/oklch.css" />
+    <link rel="stylesheet" href="demos/balance.css" />
+    <link rel="stylesheet" href="demos/masonry.css" />
+    <!-- DEMOS:CSS:END -->
+  </head>
+  <body>
+    <main class="page-shell">
+      <section class="workspace" aria-label="Algorithm workspace">
+        <header class="workspace-header">
+          <a class="brand" href="#" aria-label="Frontend Algorithms home">
+            <span class="brand-dot"></span>
+            <span>Frontend Algorithms</span>
+          </a>
+          <p class="workspace-status"><span id="summary-number">01</span> · <span id="summary-label">Smart search</span></p>
+        </header>
+
+        <div class="panel-body" id="panel-body">
+          <section class="demo is-active" data-demo="levenshtein" id="demo-levenshtein" role="tabpanel" aria-labelledby="tab-levenshtein">
+            <header class="demo-header">
+              <p class="demo-kicker">Algorithm 01 · Fuzzy matching</p>
+              <h1>Search that<br /><em>forgives typos.</em></h1>
+              <p>
+                Type a slightly misspelled page name. Levenshtein distance counts
+                the smallest number of edits and brings the closest result to the top.
+              </p>
+            </header>
+
+            <div class="search-demo-layout">
+              <label class="search-box">
+                <span>Try a search</span>
+                <input id="search-input" value="setings" autocomplete="off" />
+                <kbd id="search-shortcut">⌘ K</kbd>
+              </label>
+              <div class="search-results" id="search-results" aria-live="polite"></div>
+            </div>
+
+            <div class="explanation">
+              <span class="explanation-mark">↳</span>
+              <p>
+                Insertions, deletions and replacements each cost one point.
+                Lower score means a closer match.
+              </p>
+            </div>
+          </section>
+
+          <section class="demo" data-demo="flip" id="demo-flip" role="tabpanel" aria-labelledby="tab-flip" hidden>
+            <header class="demo-header">
+              <p class="demo-kicker">Algorithm 02 · Layout animation</p>
+              <h1>Sort without<br /><em>losing context.</em></h1>
+              <p>
+                Change an order and FLIP remembers where every element was,
+                then glides it into its new position.
+              </p>
+            </header>
+
+            <section class="example-block" aria-labelledby="product-example-title">
+              <div class="example-heading">
+                <div>
+                  <p class="example-label">Example A · Product grid</p>
+                  <h2 id="product-example-title">Reorder cards</h2>
+                </div>
+                <label class="sort-control">
+                  <span class="visually-hidden">Sort products</span>
+                  <select id="sort-select">
+                    <option value="default">Recommended</option>
+                    <option value="price-low">Price · low to high</option>
+                    <option value="price-high">Price · high to low</option>
+                    <option value="rating">Highest rated</option>
+                  </select>
+                </label>
+              </div>
+
+              <div class="product-grid" id="product-grid">
+                <article class="product-card coral" data-order="1" data-price="80" data-rating="4.2">
+                  <span class="product-icon">♫</span>
+                  <div><h3>Headphones</h3><p>$80 · ★ 4.2</p></div>
+                </article>
+                <article class="product-card lime" data-order="2" data-price="35" data-rating="4.8">
+                  <span class="product-icon">⌨</span>
+                  <div><h3>Keyboard</h3><p>$35 · ★ 4.8</p></div>
+                </article>
+                <article class="product-card blue" data-order="3" data-price="120" data-rating="4.5">
+                  <span class="product-icon">▣</span>
+                  <div><h3>Monitor</h3><p>$120 · ★ 4.5</p></div>
+                </article>
+                <article class="product-card violet" data-order="4" data-price="20" data-rating="4.1">
+                  <span class="product-icon">●</span>
+                  <div><h3>Mouse</h3><p>$20 · ★ 4.1</p></div>
+                </article>
+              </div>
+            </section>
+
+            <section class="example-block" aria-labelledby="list-example-title">
+              <div class="example-heading">
+                <div>
+                  <p class="example-label">Example B · Vertical list</p>
+                  <h2 id="list-example-title">Release checklist</h2>
+                </div>
+                <label class="sort-control">
+                  <span class="visually-hidden">Sort checklist</span>
+                  <select id="task-sort-select">
+                    <option value="default">Original order</option>
+                    <option value="priority">Priority first</option>
+                    <option value="progress">Progress</option>
+                    <option value="alphabetical">A–Z</option>
+                  </select>
+                </label>
+              </div>
+
+              <ol class="task-list" id="task-list">
+                <li class="task-row" data-order="1" data-priority="2" data-progress="70" data-name="Polish animations">
+                  <span class="drag-mark" aria-hidden="true">⠿</span>
+                  <span class="task-copy"><strong>Polish animations</strong><small>Motion · 70% complete</small></span>
+                  <span class="priority medium">Medium</span>
+                </li>
+                <li class="task-row" data-order="2" data-priority="1" data-progress="40" data-name="Fix mobile layout">
+                  <span class="drag-mark" aria-hidden="true">⠿</span>
+                  <span class="task-copy"><strong>Fix mobile layout</strong><small>Responsive · 40% complete</small></span>
+                  <span class="priority high">High</span>
+                </li>
+                <li class="task-row" data-order="3" data-priority="3" data-progress="100" data-name="Write empty states">
+                  <span class="drag-mark" aria-hidden="true">⠿</span>
+                  <span class="task-copy"><strong>Write empty states</strong><small>Content · Complete</small></span>
+                  <span class="priority low">Low</span>
+                </li>
+                <li class="task-row" data-order="4" data-priority="1" data-progress="20" data-name="Check keyboard flow">
+                  <span class="drag-mark" aria-hidden="true">⠿</span>
+                  <span class="task-copy"><strong>Check keyboard flow</strong><small>Accessibility · 20% complete</small></span>
+                  <span class="priority high">High</span>
+                </li>
+              </ol>
+            </section>
+
+            <div class="explanation">
+              <span class="explanation-mark">↳</span>
+              <p>First, Last, Invert, Play—the interface changes order without making your eyes start over.</p>
+            </div>
+          </section>
+
+          <section class="demo" data-demo="spring" id="demo-spring" role="tabpanel" aria-labelledby="tab-spring" hidden>
+            <header class="demo-header">
+              <p class="demo-kicker">Algorithm 03 · Motion physics</p>
+              <h1>Motion that<br /><em>feels alive.</em></h1>
+              <p>
+                A damped spring keeps track of position and velocity. The result
+                feels responsive because it can overshoot, settle and react to interruption.
+              </p>
+            </header>
+
+            <div class="spring-layout">
+              <div class="spring-stage" id="spring-stage" tabindex="0" role="application" aria-label="Spring playground" aria-describedby="spring-stage-note">
+                <div class="spring-target" id="spring-target" aria-hidden="true"></div>
+                <div class="spring-orb" id="spring-orb" aria-hidden="true">↗</div>
+                <p class="spring-stage-note" id="spring-stage-note">Click or use arrow keys to move the target</p>
+              </div>
+
+              <section class="spring-controls" aria-labelledby="spring-controls-title">
+                <p class="example-label">Live parameters</p>
+                <h2 id="spring-controls-title">Tune the spring</h2>
+
+                <label class="spring-control">
+                  <span>Stiffness <output id="stiffness-output" for="stiffness-input">140</output></span>
+                  <input id="stiffness-input" type="range" min="40" max="260" value="140" />
+                  <small>How strongly it pulls toward the target.</small>
+                </label>
+
+                <label class="spring-control">
+                  <span>Damping <output id="damping-output" for="damping-input">16</output></span>
+                  <input id="damping-input" type="range" min="4" max="32" value="16" />
+                  <small>How quickly the bouncing loses energy.</small>
+                </label>
+
+                <p class="spring-tip">Try low damping for bounce, or high damping for calm UI motion.</p>
+              </section>
+            </div>
+
+            <div class="explanation">
+              <span class="explanation-mark">↳</span>
+              <p>Springs are useful for drawers, drag interactions, carousels and anything users can interrupt mid-motion.</p>
+            </div>
+          </section>
+
+          <section class="demo" data-demo="virtual" id="demo-virtual" role="tabpanel" aria-labelledby="tab-virtual" hidden>
+            <header class="demo-header">
+              <p class="demo-kicker">Algorithm 04 · List performance</p>
+              <h1>Big lists,<br /><em>small workload.</em></h1>
+              <p>
+                Virtual scrolling keeps thousands of records smooth by drawing
+                only the rows near the viewport. Scroll the preview to see the window move.
+              </p>
+            </header>
+
+            <section class="virtual-example" aria-labelledby="virtual-title">
+              <div class="example-heading">
+                <div>
+                  <p class="example-label">Live demo · 10,000 records</p>
+                  <h2 id="virtual-title">Patient directory</h2>
+                </div>
+                <p class="virtual-counter"><strong id="virtual-rendered">0</strong> rows rendered</p>
+              </div>
+              <div class="virtual-list" id="virtual-list" tabindex="0" aria-label="Virtualized patient directory">
+                <div class="virtual-spacer" id="virtual-spacer">
+                  <div class="virtual-window" id="virtual-window"></div>
+                </div>
+              </div>
+              <p class="virtual-footnote">The scrollbar represents all 10,000 records; only visible rows plus a small buffer exist in the DOM.</p>
+            </section>
+
+            <div class="explanation">
+              <span class="explanation-mark">↳</span>
+              <p>Virtualization is useful for patient directories, message histories, inventory tables, and any large scrolling collection.</p>
+            </div>
+          </section>
+
+          <section class="demo" data-demo="debounce" id="demo-debounce" role="tabpanel" aria-labelledby="tab-debounce" hidden>
+            <header class="demo-header">
+              <p class="demo-kicker">Algorithm 05 · Input timing</p>
+              <h1>Search that<br /><em>waits a beat.</em></h1>
+              <p>
+                Debouncing waits until typing pauses before doing expensive work.
+                Pick a wait time, then type: the large catalog is only filtered once you stop.
+              </p>
+            </header>
+
+            <section class="debounce-example" aria-labelledby="debounce-title">
+              <div class="example-heading">
+                <div>
+                  <p class="example-label">Live demo · 2,000 products</p>
+                  <h2 id="debounce-title">Product finder</h2>
+                </div>
+                <label class="delay-control">Wait <select id="debounce-delay"><option value="250">250 ms</option><option value="500" selected>500 ms</option><option value="900">900 ms</option></select></label>
+              </div>
+              <label class="debounce-search">
+                <span class="visually-hidden">Search the product catalog</span>
+                <input id="debounce-input" type="search" placeholder="Try “wireless” or “lamp”…" autocomplete="off" />
+                <span id="debounce-status" aria-live="polite">Type to search</span>
+              </label>
+              <div class="debounce-results" id="debounce-results" aria-live="polite"></div>
+            </section>
+
+            <div class="explanation">
+              <span class="explanation-mark">↳</span>
+              <p>Debounce is useful for search fields, autosave, validation and resize handlers when work should happen after a pause.</p>
+            </div>
+          </section>
+
+          <section class="demo" data-demo="contrast" id="demo-contrast" role="tabpanel" aria-labelledby="tab-contrast" hidden>
+            <header class="demo-header">
+              <p class="demo-kicker">Algorithm 06 · Accessible color</p>
+              <h1>Make every<br /><em>color count.</em></h1>
+              <p>
+                Contrast ratio compares the relative luminance of two colors.
+                Adjust the pair and see whether the text stays readable.
+              </p>
+            </header>
+
+            <section class="contrast-example" aria-labelledby="contrast-title">
+              <div class="example-heading">
+                <div><p class="example-label">Live checker · WCAG contrast</p><h2 id="contrast-title">Choose a color pair</h2></div>
+              </div>
+              <div class="contrast-controls">
+                <label>Text color <span><input id="contrast-foreground" type="color" value="#17351f" /><output id="foreground-hex">#17351F</output></span></label>
+                <label>Background <span><input id="contrast-background" type="color" value="#d7ff8d" /><output id="background-hex">#D7FF8D</output></span></label>
+              </div>
+              <div class="contrast-preview" id="contrast-preview">
+                <p class="preview-label">PREVIEW TEXT</p>
+                <h3>Readable by design.</h3>
+                <p>Small text should stay clear against its background.</p>
+              </div>
+              <div class="contrast-results" aria-live="polite">
+                <div class="contrast-ratio"><strong id="contrast-ratio">—</strong><span>contrast ratio</span></div>
+                <div class="contrast-badge" id="contrast-normal">Normal text <strong>—</strong></div>
+                <div class="contrast-badge" id="contrast-large">Large text <strong>—</strong></div>
+              </div>
+            </section>
+
+            <div class="explanation"><span class="explanation-mark">↳</span><p>Useful when choosing text, icon, border, and focus colors so interfaces remain readable for more people.</p></div>
+          </section>
+
+          <section class="demo" data-demo="url-state" id="demo-url-state" role="tabpanel" aria-labelledby="tab-url-state" hidden>
+            <header class="demo-header">
+              <p class="demo-kicker">Algorithm 07 · Browser state</p>
+              <h1>Filters that<br /><em>travel with you.</em></h1>
+              <p>
+                Keep interface state in the URL so a filtered view can be bookmarked,
+                shared, and restored with the browser’s back and forward buttons.
+              </p>
+            </header>
+
+            <section class="url-example" aria-labelledby="url-state-title">
+              <div class="example-heading">
+                <div><p class="example-label">Live demo · Shareable filters</p><h2 id="url-state-title">Browse the collection</h2></div>
+                <button class="url-reset" id="url-reset" type="button">Reset filters</button>
+              </div>
+              <div class="url-filters">
+                <label>Category <select id="url-category"><option value="all">All categories</option><option value="audio">Audio</option><option value="desk">Desk</option><option value="travel">Travel</option></select></label>
+                <label>Sort by <select id="url-sort"><option value="featured">Featured</option><option value="price-asc">Price: low to high</option><option value="price-desc">Price: high to low</option></select></label>
+              </div>
+              <div class="url-address"><span>Current shareable URL</span><code id="url-preview"></code><button id="url-copy" type="button">Copy</button></div>
+              <div class="url-products" id="url-products" aria-live="polite"></div>
+              <p class="url-hint">Try changing filters, then use your browser’s Back and Forward buttons.</p>
+            </section>
+
+            <div class="explanation"><span class="explanation-mark">↳</span><p>URL state works well for search, tabs, pagination, filters and other views users may want to share or revisit.</p></div>
+          </section>
+          <!-- DEMOS:SECTIONS:START -->
+
+          <section class="demo" data-demo="lis" id="demo-lis" role="tabpanel" aria-labelledby="tab-lis" hidden>
+                      <header class="demo-header">
+                        <p class="demo-kicker">Algorithm 08 · List reconciliation</p>
+                        <h1>Move only<br /><em>what moved.</em></h1>
+                        <p>
+                          When a keyed list changes order, the longest increasing subsequence of the
+                          old positions is the largest group already in the right order. Those items stay;
+                          only the rest need a DOM move.
+                        </p>
+                      </header>
+
+                      <section class="example-block lis-example" aria-labelledby="lis-title">
+                        <div class="example-heading">
+                          <div>
+                            <p class="example-label">Live demo · 12 keyed items</p>
+                            <h2 id="lis-title">Reorder the list</h2>
+                          </div>
+                          <div class="lis-mode" role="group" aria-label="Highlight moves from">
+                            <button class="lis-mode-button" id="lis-mode-vue" type="button" data-mode="vue" aria-pressed="true">Vue · LIS</button>
+                            <button class="lis-mode-button" id="lis-mode-react" type="button" data-mode="react" aria-pressed="false">React · lastPlacedIndex</button>
+                          </div>
+                        </div>
+
+                        <div class="lis-actions" role="group" aria-label="Reorder the list">
+                          <button class="lis-action" id="lis-shuffle" type="button">Shuffle</button>
+                          <button class="lis-action" id="lis-last-first" type="button">Move last to first</button>
+                          <button class="lis-action" id="lis-reverse" type="button">Reverse</button>
+                          <button class="lis-action" id="lis-reset" type="button">Reset</button>
+                        </div>
+
+                        <ol class="lis-list" id="lis-list" aria-label="Keyed items in current order"></ol>
+
+                        <div class="lis-sequence">
+                          <span class="lis-sequence-label">Old index of each item, in new order</span>
+                          <ol class="lis-seq" id="lis-seq" aria-label="Old indices"></ol>
+                        </div>
+
+                        <p class="lis-counter" id="lis-counter" aria-live="polite"></p>
+                        <p class="lis-legend"><span class="lis-swatch is-stay" aria-hidden="true"></span>stays put <span class="lis-swatch is-move" aria-hidden="true"></span>needs a DOM move</p>
+                      </section>
+
+                      <div class="explanation">
+                        <span class="explanation-mark">↳</span>
+                        <p>
+                          Vue 3 (<code>getSequence</code>) and Inferno use LIS to keep keyed moves to a minimum;
+                          React’s reconciler uses a simpler single pass with <code>lastPlacedIndex</code>, which is
+                          cheaper to compute but can move more nodes. LIS diffing is useful for sortable tables,
+                          drag-and-drop lists and any keyed list that reorders.
+                        </p>
+                      </div>
+                    </section>
+
+          <section class="demo" data-demo="myers" id="demo-myers" role="tabpanel" aria-labelledby="tab-myers" hidden>
+                      <header class="demo-header">
+                        <p class="demo-kicker">Algorithm 09 · Text diffing</p>
+                        <h1>Show exactly<br /><em>what changed.</em></h1>
+                        <p>
+                          Myers’ algorithm finds the shortest list of deletions and insertions that turns
+                          one text into another. A supplier revised this purchase order: diff it line by line,
+                          then edit either side and watch the diff and its path update.
+                        </p>
+                      </header>
+
+                      <section class="example-block myers-example" aria-labelledby="myers-title">
+                        <div class="example-heading">
+                          <div>
+                            <p class="example-label">Live demo · Shortest edit script</p>
+                            <h2 id="myers-title">What changed in this order?</h2>
+                          </div>
+                          <div class="myers-mode" role="group" aria-label="Compare by">
+                            <button class="myers-mode-button" id="myers-mode-lines" type="button" data-mode="lines" aria-pressed="true">Lines</button>
+                            <button class="myers-mode-button" id="myers-mode-words" type="button" data-mode="words" aria-pressed="false">Words</button>
+                            <button class="myers-mode-button" id="myers-mode-chars" type="button" data-mode="chars" aria-pressed="false">Characters</button>
+                          </div>
+                        </div>
+
+                        <label class="myers-scenario">Example
+                          <select id="myers-scenario">
+                            <option value="purchase-order" selected>Retail · Purchase order revision</option>
+                            <option value="product-listing">Retail · Product listing edit</option>
+                            <option value="sentence">Sentence</option>
+                          </select>
+                        </label>
+
+                        <div class="myers-inputs">
+                          <label>Before <textarea id="myers-before" rows="6" maxlength="600" autocomplete="off" spellcheck="false"></textarea></label>
+                          <label>After <textarea id="myers-after" rows="6" maxlength="600" autocomplete="off" spellcheck="false"></textarea></label>
+                        </div>
+
+                        <p class="myers-output" id="myers-output" aria-live="polite"></p>
+                        <p class="myers-stats" id="myers-stats"></p>
+
+                        <figure class="myers-graph">
+                          <figcaption>
+                            <span class="myers-graph-title">Edit graph</span>
+                            <span class="myers-graph-legend"><span class="myers-key is-delete" aria-hidden="true"></span>→ delete <span class="myers-key is-insert" aria-hidden="true"></span>↓ insert <span class="myers-key is-match" aria-hidden="true"></span>↘ match</span>
+                          </figcaption>
+                          <div class="myers-canvas-wrap" id="myers-canvas-wrap">
+                            <canvas id="myers-canvas" role="img" aria-label="Edit graph"></canvas>
+                          </div>
+                          <p class="myers-graph-note" id="myers-graph-note" hidden></p>
+                        </figure>
+                      </section>
+
+                      <div class="explanation">
+                        <span class="explanation-mark">↳</span>
+                        <p>
+                          jsdiff is built on Myers’ algorithm, and VS Code’s diff editor uses it for larger inputs
+                          (a dynamic-programming variant handles small ones). In retail it shows what a supplier
+                          changed in a purchase order, a price list or a product listing; elsewhere it powers code review,
+                          document history and “unsaved changes” summaries.
+                        </p>
+                      </div>
+                    </section>
+
+          <section class="demo" data-demo="bezier" id="demo-bezier" role="tabpanel" aria-labelledby="tab-bezier" hidden>
+                      <header class="demo-header">
+                        <p class="demo-kicker">Algorithm 10 · Easing curves</p>
+                        <h1>Solve the curve<br /><em>for time.</em></h1>
+                        <p>
+                          A CSS cubic-bezier() is a parametric curve, so y can't be read straight from x.
+                          The browser first finds the t where X(t) equals the elapsed time, using a few
+                          Newton steps with bisection as a safety net, then returns Y(t).
+                        </p>
+                      </header>
+
+                      <section class="bezier-example" aria-labelledby="bezier-title">
+                        <div class="example-heading">
+                          <div><p class="example-label">Live solver · cubic-bezier()</p><h2 id="bezier-title">Shape the easing</h2></div>
+                          <div class="bezier-presets" role="group" aria-label="Easing presets">
+                            <button type="button" data-bezier-preset="0,0,1,1" aria-pressed="false">linear</button>
+                            <button type="button" data-bezier-preset="0.25,0.1,0.25,1" aria-pressed="true">ease</button>
+                            <button type="button" data-bezier-preset="0.42,0,0.58,1" aria-pressed="false">ease-in-out</button>
+                            <button type="button" data-bezier-preset="0.68,-0.55,0.27,1.55" aria-pressed="false">back</button>
+                          </div>
+                        </div>
+
+                        <div class="bezier-layout">
+                          <div class="bezier-plot-wrap">
+                            <svg class="bezier-plot" id="bezier-plot" role="group" aria-label="Easing curve. Time runs left to right, progress bottom to top." aria-describedby="bezier-plot-note"></svg>
+                            <p class="bezier-note" id="bezier-plot-note">Drag a handle, or focus one and use arrow keys (Shift for bigger steps).</p>
+                          </div>
+
+                          <div class="bezier-side">
+                            <div class="bezier-code">
+                              <span>Timing function</span>
+                              <code id="bezier-value">cubic-bezier(0.25, 0.1, 0.25, 1)</code>
+                            </div>
+
+                            <div class="bezier-race">
+                              <div class="bezier-race-head">
+                                <button class="bezier-race-button" id="bezier-race" type="button">Race</button>
+                                <p class="bezier-legend"><span class="bezier-key bezier-key-css" aria-hidden="true"></span>CSS transition <span class="bezier-key bezier-key-js" aria-hidden="true"></span>JS solver</p>
+                              </div>
+                              <div class="bezier-track" aria-hidden="true">
+                                <span class="bezier-track-mark bezier-track-start"></span>
+                                <span class="bezier-track-mark bezier-track-end"></span>
+                                <span class="bezier-dot bezier-dot-css" id="bezier-dot-css"></span>
+                                <span class="bezier-dot bezier-dot-js" id="bezier-dot-js"></span>
+                              </div>
+                              <p class="bezier-note" id="bezier-race-status" aria-live="polite">The ring follows a real CSS transition; the dot follows the solver. They should move as one.</p>
+                            </div>
+
+                            <dl class="bezier-stats" aria-label="Solver statistics">
+                              <div><dt>At x = 0.5</dt><dd id="bezier-stat-mid">—</dd></div>
+                              <div><dt>Newton steps / x</dt><dd id="bezier-stat-newton">—</dd></div>
+                              <div><dt>Bisection fallbacks</dt><dd id="bezier-stat-bisect">—</dd></div>
+                              <div><dt>Worst |X(t) − x|</dt><dd id="bezier-stat-error">—</dd></div>
+                            </dl>
+                            <p class="bezier-note" id="bezier-stat-note">Measured over 200 evenly spaced x values.</p>
+                          </div>
+                        </div>
+                      </section>
+
+                      <div class="explanation"><span class="explanation-mark">↳</span><p>Solving bezier timing in JavaScript is useful for scrubbable timelines, canvas and WebGL animation, and keeping script-driven motion in step with CSS. WebKit's UnitBezier.h uses the same recipe: a sampled first guess, up to four Newton steps, then bisection.</p></div>
+                    </section>
+
+          <section class="demo" data-demo="popover" id="demo-popover" role="tabpanel" aria-labelledby="tab-popover" hidden>
+                      <header class="demo-header">
+                        <p class="demo-kicker">Algorithm 11 · Smart positioning</p>
+                        <h1>Always find<br /><em>some room.</em></h1>
+                        <p>
+                          A popover measures how far it would spill past each edge of its boundary.
+                          If its preferred side doesn't fit, it flips to the opposite one, then shifts
+                          along the anchor's edge until it is fully visible.
+                        </p>
+                      </header>
+
+                      <section class="popover-example" aria-labelledby="popover-title">
+                        <div class="example-heading">
+                          <div><p class="example-label">Live positioning · flip + shift</p><h2 id="popover-title">Drag the anchor to an edge</h2></div>
+                        </div>
+
+                        <div class="popover-controls">
+                          <label class="popover-placement">Preferred side
+                            <select id="popover-placement">
+                              <option value="top" selected>top</option>
+                              <option value="right">right</option>
+                              <option value="bottom">bottom</option>
+                              <option value="left">left</option>
+                            </select>
+                          </label>
+                          <label class="popover-toggle"><input id="popover-flip" type="checkbox" checked /> Flip</label>
+                          <label class="popover-toggle"><input id="popover-shift" type="checkbox" checked /> Shift</label>
+                        </div>
+
+                        <div class="popover-stage" id="popover-stage">
+                          <button class="popover-anchor" id="popover-anchor" type="button" aria-describedby="popover-tip popover-hint">✥ Drag me</button>
+                          <div class="popover-tip" id="popover-tip" role="tooltip" data-placement="top">
+                            <span>Placed <strong id="popover-tip-placement">top</strong></span>
+                            <span class="popover-arrow" id="popover-arrow" aria-hidden="true"></span>
+                          </div>
+                        </div>
+                        <p class="popover-hint" id="popover-hint">Drag the anchor, or focus it and use arrow keys (Shift for bigger steps).</p>
+
+                        <div class="popover-readout">
+                          <div class="popover-overflow" role="group" aria-label="Overflow of the preferred placement, in pixels">
+                            <span class="popover-readout-label">Overflow if placed <strong id="popover-preferred">top</strong></span>
+                            <dl>
+                              <div><dt>top</dt><dd id="popover-overflow-top">0</dd></div>
+                              <div><dt>right</dt><dd id="popover-overflow-right">0</dd></div>
+                              <div><dt>bottom</dt><dd id="popover-overflow-bottom">0</dd></div>
+                              <div><dt>left</dt><dd id="popover-overflow-left">0</dd></div>
+                            </dl>
+                          </div>
+                          <div class="popover-result" aria-live="polite">
+                            <span class="popover-readout-label">Resolved</span>
+                            <strong id="popover-resolved">top</strong>
+                            <small id="popover-reason">Preferred side fits.</small>
+                          </div>
+                        </div>
+                      </section>
+
+                      <div class="explanation"><span class="explanation-mark">↳</span><p>Collision handling is useful for tooltips, dropdown menus, selects and date pickers that open near the edge of the screen. Floating UI's flip and shift middleware do this, and Radix UI's Popper (behind shadcn/ui popovers) builds on them.</p></div>
+                    </section>
+
+          <section class="demo" data-demo="rdp" id="demo-rdp" role="tabpanel" aria-labelledby="tab-rdp" hidden>
+                      <header class="demo-header">
+                        <p class="demo-kicker">Algorithm 12 · Geometry</p>
+                        <h1>Fewer points,<br /><em>same shape.</em></h1>
+                        <p>
+                          Ramer–Douglas–Peucker keeps the point farthest from the straight line between
+                          two ends, then repeats on each half. Anything closer than the tolerance is dropped.
+                        </p>
+                      </header>
+
+                      <section class="rdp-example" aria-labelledby="rdp-title">
+                        <div class="example-heading">
+                          <div>
+                            <p class="example-label">Live demo · Draw a stroke</p>
+                            <h2 id="rdp-title">Stroke simplifier</h2>
+                          </div>
+                          <p class="rdp-readout" id="rdp-readout" aria-live="polite">Draw a stroke to simplify it</p>
+                        </div>
+                        <div class="rdp-stage" id="rdp-stage">
+                          <canvas class="rdp-canvas" id="rdp-canvas" role="img" aria-label="Drawing area: the faint line is the original stroke, the bold line with dots is the simplified one"></canvas>
+                          <p class="rdp-empty" id="rdp-empty" hidden>Draw here with a mouse, pen or finger</p>
+                        </div>
+                        <div class="rdp-controls">
+                          <label class="rdp-tolerance">
+                            <span>Tolerance ε <output id="rdp-epsilon-output" for="rdp-epsilon">4 px</output></span>
+                            <input id="rdp-epsilon" type="range" min="0" max="30" step="0.5" value="4" />
+                          </label>
+                          <div class="rdp-buttons">
+                            <button class="rdp-button" id="rdp-sample" type="button">Load sample</button>
+                            <button class="rdp-button" id="rdp-clear" type="button">Clear</button>
+                          </div>
+                        </div>
+                        <p class="rdp-footnote">Faint line: every point the pointer reported. Bold line and dots: the points RDP keeps. Raise the tolerance to drop more.</p>
+                      </section>
+
+                      <div class="explanation">
+                        <span class="explanation-mark">↳</span>
+                        <p>Line simplification is useful for map routes, GPS tracks, freehand drawing and charts with more points than pixels — Leaflet and simplify.js both use it.</p>
+                      </div>
+                    </section>
+
+          <section class="demo" data-demo="slicing" id="demo-slicing" role="tabpanel" aria-labelledby="tab-slicing" hidden>
+                      <header class="demo-header">
+                        <p class="demo-kicker">Algorithm 13 · Main-thread scheduling</p>
+                        <h1>Long work,<br /><em>no frozen tab.</em></h1>
+                        <p>
+                          Time-slicing splits a long task into small chunks and hands control back to
+                          the browser after about 5 ms, so typing and animation keep up while the work finishes.
+                        </p>
+                      </header>
+
+                      <section class="slicing-example" aria-labelledby="slicing-title">
+                        <div class="example-heading">
+                          <div>
+                            <p class="example-label">Live demo · 200,000 items</p>
+                            <h2 id="slicing-title">Busy main thread</h2>
+                          </div>
+                          <fieldset class="slicing-mode">
+                            <legend class="visually-hidden">Scheduling mode</legend>
+                            <label><input type="radio" name="slicing-mode" value="blocking" checked /><span>Blocking</span></label>
+                            <label><input type="radio" name="slicing-mode" value="sliced" /><span>Sliced (5 ms budget)</span></label>
+                          </fieldset>
+                        </div>
+
+                        <div class="slicing-actions">
+                          <button class="slicing-run" id="slicing-run" type="button">Process 200,000 items</button>
+                          <button class="slicing-cancel" id="slicing-cancel" type="button" disabled>Cancel</button>
+                          <p class="slicing-status" id="slicing-status" aria-live="polite">Ready</p>
+                        </div>
+                        <div class="slicing-progress" id="slicing-progress" role="progressbar" aria-label="Items processed" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+                          <div class="slicing-progress-fill" id="slicing-progress-fill"></div>
+                        </div>
+
+                        <div class="slicing-live">
+                          <div class="slicing-track" id="slicing-track" aria-hidden="true">
+                            <div class="slicing-ball" id="slicing-ball"></div>
+                            <span class="slicing-clock" id="slicing-clock">0.0 s</span>
+                          </div>
+                          <label class="slicing-type">
+                            <span>Try typing while it works</span>
+                            <input id="slicing-input" type="text" placeholder="Type here…" autocomplete="off" />
+                          </label>
+                        </div>
+
+                        <div class="slicing-meter">
+                          <div class="slicing-meter-head">
+                            <span>Frame times · last 120 frames</span>
+                            <span class="slicing-legend"><i class="slicing-key-ok"></i>smooth <i class="slicing-key-slow"></i>over 50 ms</span>
+                          </div>
+                          <canvas class="slicing-chart" id="slicing-chart" role="img" aria-label="Bar chart of recent frame times; orange bars are frames longer than 50 milliseconds"></canvas>
+                        </div>
+                        <p class="slicing-stats" id="slicing-stats" aria-live="polite">No run yet</p>
+                      </section>
+
+                      <div class="explanation">
+                        <span class="explanation-mark">↳</span>
+                        <p>Time-slicing is useful for big renders, search indexing, parsing large files and any work too long to finish inside one frame — React’s Scheduler hands control back after 5 ms of work.</p>
+                      </div>
+                    </section>
+
+          <section class="demo" data-demo="oklch" id="demo-oklch" role="tabpanel" aria-labelledby="tab-oklch" hidden>
+                      <header class="demo-header">
+                        <p class="demo-kicker">Algorithm 14 · Perceptual color</p>
+                        <h1>Ramps that<br /><em>step evenly.</em></h1>
+                        <p>
+                          OKLCH is a color space where equal steps in lightness look equally bright.
+                          Compare it with HSL, and see how colors too vivid for the screen are pulled back into range.
+                        </p>
+                      </header>
+
+                      <section class="oklch-example" aria-labelledby="oklch-title">
+                        <div class="example-heading">
+                          <div><p class="example-label">Live ramps · OKLCH vs HSL</p><h2 id="oklch-title">Build a color scale</h2></div>
+                          <div class="oklch-presets" role="group" aria-label="Hue presets">
+                            <button type="button" class="oklch-preset" data-hue="86" data-chroma="0.184">Yellow</button>
+                            <button type="button" class="oklch-preset" data-hue="260" data-chroma="0.214">Blue</button>
+                            <button type="button" class="oklch-preset" data-hue="25" data-chroma="0.237">Red</button>
+                          </div>
+                        </div>
+
+                        <div class="oklch-controls">
+                          <label class="spring-control">
+                            <span>Hue <output id="oklch-hue-output" for="oklch-hue">86°</output></span>
+                            <input id="oklch-hue" type="range" min="0" max="360" step="1" value="86" />
+                          </label>
+                          <label class="spring-control">
+                            <span>Chroma <output id="oklch-chroma-output" for="oklch-chroma">0.184</output></span>
+                            <input id="oklch-chroma" type="range" min="0" max="0.37" step="0.001" value="0.184" />
+                          </label>
+                        </div>
+
+                        <div class="oklch-ramp-block">
+                          <p class="oklch-ramp-title"><strong>HSL lightness</strong> <span id="oklch-hsl-note">92% → 11%</span></p>
+                          <div class="oklch-ramp" id="oklch-hsl-ramp" role="group" aria-label="Ramp stepped evenly in HSL lightness"></div>
+                        </div>
+                        <div class="oklch-ramp-block">
+                          <p class="oklch-ramp-title"><strong>OKLCH lightness</strong> <span id="oklch-ok-note">0.96 → 0.24</span></p>
+                          <div class="oklch-ramp" id="oklch-ok-ramp" role="group" aria-label="Ramp stepped evenly in OKLCH lightness"></div>
+                        </div>
+                        <p class="oklch-legend">Numbers are each swatch’s OKLCH lightness. <span class="oklch-legend-mark" aria-hidden="true"></span> marks a color outside the sRGB gamut.</p>
+
+                        <div class="oklch-detail" id="oklch-detail" aria-live="polite"></div>
+                      </section>
+
+                      <div class="explanation"><span class="explanation-mark">↳</span><p>OKLCH is useful for design-system palettes, theme generators and hover or disabled states, because changing lightness keeps the hue and the perceived step size steady. Tailwind CSS v4 writes its default palette in oklch().</p></div>
+                    </section>
+
+          <section class="demo" data-demo="balance" id="demo-balance" role="tabpanel" aria-labelledby="tab-balance" hidden>
+            <header class="demo-header">
+              <p class="demo-kicker">Algorithm 15 · Typography</p>
+              <h1>Headlines that<br /><em>wrap evenly.</em></h1>
+              <p>
+                Default wrapping fills each line greedily and can leave one word stranded at the end.
+                Balancing finds the narrowest width that keeps the same number of lines, so every line is about as long.
+              </p>
+            </header>
+
+            <section class="example-block balance-example" aria-labelledby="balance-title">
+              <div class="example-heading">
+                <div>
+                  <p class="example-label">Live demo · Binary search on width</p>
+                  <h2 id="balance-title">Balance a headline</h2>
+                </div>
+              </div>
+
+              <div class="balance-controls">
+                <label>Headline <input id="balance-text" type="text" value="Free next-day delivery on every order over €50 this weekend" maxlength="160" autocomplete="off" /></label>
+                <label>Box width <output id="balance-width-output" for="balance-width">520 px</output><input id="balance-width" type="range" min="180" max="720" value="520" /></label>
+              </div>
+
+              <div class="balance-panels">
+                <div class="balance-panel">
+                  <p class="balance-panel-label"><span>Default wrap</span><span>Greedy, line by line</span></p>
+                  <div class="balance-box"><h3 class="balance-headline"><span class="balance-text"></span></h3></div>
+                  <div class="balance-bars" aria-hidden="true"></div>
+                  <p class="balance-summary"></p>
+                </div>
+                <div class="balance-panel is-highlight">
+                  <p class="balance-panel-label"><span>Balanced by binary search</span><span id="balance-search-stats"></span></p>
+                  <div class="balance-box"><h3 class="balance-headline"><span class="balance-search-wrapper" id="balance-search-wrapper"><span class="balance-text"></span></span></h3></div>
+                  <div class="balance-bars" aria-hidden="true"></div>
+                  <p class="balance-summary"></p>
+                </div>
+                <div class="balance-panel">
+                  <p class="balance-panel-label"><span>Native CSS</span><span id="balance-native-note"></span></p>
+                  <div class="balance-box"><h3 class="balance-headline is-native"><span class="balance-text"></span></h3></div>
+                  <div class="balance-bars" aria-hidden="true"></div>
+                  <p class="balance-summary"></p>
+                </div>
+              </div>
+            </section>
+
+            <div class="explanation">
+              <span class="explanation-mark">↳</span>
+              <p>
+                Balancing is useful for headlines, card titles, banners and buttons. react-wrap-balancer runs this
+                binary search in JavaScript; browsers now ship <code>text-wrap: balance</code>, which Chromium implements
+                with a scoring line breaker instead.
+              </p>
+            </div>
+          </section>
+          <section class="demo" data-demo="masonry" id="demo-masonry" role="tabpanel" aria-labelledby="tab-masonry" hidden>
+            <header class="demo-header">
+              <p class="demo-kicker">Algorithm 16 · Feed layout</p>
+              <h1>Uneven cards,<br /><em>even feed.</em></h1>
+              <p>
+                Masonry keeps a running height for every column and drops each new card into the shortest one.
+                Switch to left-to-right placement and watch the columns drift apart.
+              </p>
+            </header>
+
+            <section class="example-block masonry-example" aria-labelledby="masonry-title">
+              <div class="example-heading">
+                <div>
+                  <p class="example-label">Live demo · Product feed</p>
+                  <h2 id="masonry-title">Lay out a shop feed</h2>
+                </div>
+              </div>
+
+              <div class="masonry-toolbar">
+                <div class="masonry-strategy" role="group" aria-label="Placement rule">
+                  <button class="masonry-strategy-button" type="button" data-strategy="shortest" aria-pressed="true">Shortest column</button>
+                  <button class="masonry-strategy-button" type="button" data-strategy="round-robin" aria-pressed="false">Left to right</button>
+                </div>
+                <div class="masonry-actions">
+                  <button id="masonry-shuffle" type="button">Shuffle sizes</button>
+                  <button id="masonry-add" type="button">Load 6 more</button>
+                </div>
+              </div>
+
+              <div class="masonry-summary">
+                <div class="masonry-columns" id="masonry-columns" aria-hidden="true"></div>
+                <p class="masonry-stats" id="masonry-stats" aria-live="polite"></p>
+              </div>
+
+              <div class="masonry-board" id="masonry-board"></div>
+            </section>
+
+            <div class="explanation">
+              <span class="explanation-mark">↳</span>
+              <p>
+                Masonry is useful for product feeds, photo galleries and pinboards. Pinterest’s Gestalt
+                Masonry component places each item with <code>mindex(heights)</code>, the index of the shortest column.
+              </p>
+            </div>
+          </section>
+          <!-- DEMOS:SECTIONS:END -->
+        </div>
+      </section>
+
+      <aside class="lab-panel" id="lab-panel" aria-label="Algorithm selector">
+        <button
+          class="panel-toggle"
+          id="panel-toggle"
+          type="button"
+          aria-controls="selector-content"
+          aria-expanded="true"
+          aria-label="Collapse algorithm selector"
+        >
+          <span class="toggle-arrow" aria-hidden="true">→</span>
+        </button>
+
+        <div class="selector-content" id="selector-content">
+          <div class="panel-intro">
+            <p class="panel-eyebrow">Interactive collection</p>
+            <h2>Choose an algorithm.</h2>
+            <p>The demo stays in your workspace. This panel only changes what you are exploring.</p>
+          </div>
+
+          <div class="algorithm-tabs" role="tablist" aria-label="Choose an algorithm" aria-orientation="vertical">
+            <button class="algorithm-tab is-active" type="button" role="tab" id="tab-levenshtein" data-algorithm="levenshtein" aria-controls="demo-levenshtein" aria-selected="true" tabindex="0">
+              <span class="tab-index">01</span>
+              <span class="tab-copy"><strong class="tab-name">Levenshtein</strong><small>Typo-tolerant search</small></span>
+            </button>
+            <button class="algorithm-tab" type="button" role="tab" id="tab-flip" data-algorithm="flip" aria-controls="demo-flip" aria-selected="false" tabindex="-1">
+              <span class="tab-index">02</span>
+              <span class="tab-copy"><strong class="tab-name">FLIP motion</strong><small>Smooth layout changes</small></span>
+            </button>
+            <button class="algorithm-tab" type="button" role="tab" id="tab-spring" data-algorithm="spring" aria-controls="demo-spring" aria-selected="false" tabindex="-1">
+              <span class="tab-index">03</span>
+              <span class="tab-copy"><strong class="tab-name">Spring physics</strong><small>Natural UI motion</small></span>
+            </button>
+            <button class="algorithm-tab" type="button" role="tab" id="tab-virtual" data-algorithm="virtual" aria-controls="demo-virtual" aria-selected="false" tabindex="-1">
+              <span class="tab-index">04</span>
+              <span class="tab-copy"><strong class="tab-name">Virtual scrolling</strong><small>Fast, long lists</small></span>
+            </button>
+            <button class="algorithm-tab" type="button" role="tab" id="tab-debounce" data-algorithm="debounce" aria-controls="demo-debounce" aria-selected="false" tabindex="-1">
+              <span class="tab-index">05</span>
+              <span class="tab-copy"><strong class="tab-name">Debounced search</strong><small>Wait for typing to pause</small></span>
+            </button>
+            <button class="algorithm-tab" type="button" role="tab" id="tab-contrast" data-algorithm="contrast" aria-controls="demo-contrast" aria-selected="false" tabindex="-1">
+              <span class="tab-index">06</span>
+              <span class="tab-copy"><strong class="tab-name">Color contrast</strong><small>Accessible color pairs</small></span>
+            </button>
+            <button class="algorithm-tab" type="button" role="tab" id="tab-url-state" data-algorithm="url-state" aria-controls="demo-url-state" aria-selected="false" tabindex="-1">
+              <span class="tab-index">07</span>
+              <span class="tab-copy"><strong class="tab-name">URL state</strong><small>Shareable filters</small></span>
+            </button>
+            <!-- DEMOS:TABS:START -->
+            <button class="algorithm-tab" type="button" role="tab" id="tab-lis" data-algorithm="lis" aria-controls="demo-lis" aria-selected="false" tabindex="-1">
+                          <span class="tab-index">08</span>
+                          <span class="tab-copy"><strong class="tab-name">Keyed list diff</strong><small>Fewest DOM moves</small></span>
+                        </button>
+            <button class="algorithm-tab" type="button" role="tab" id="tab-myers" data-algorithm="myers" aria-controls="demo-myers" aria-selected="false" tabindex="-1">
+                          <span class="tab-index">09</span>
+                          <span class="tab-copy"><strong class="tab-name">Myers diff</strong><small>Shortest edit script</small></span>
+                        </button>
+            <button class="algorithm-tab" type="button" role="tab" id="tab-bezier" data-algorithm="bezier" aria-controls="demo-bezier" aria-selected="false" tabindex="-1">
+                          <span class="tab-index">10</span>
+                          <span class="tab-copy"><strong class="tab-name">Cubic-bezier</strong><small>Solve easing for time</small></span>
+                        </button>
+            <button class="algorithm-tab" type="button" role="tab" id="tab-popover" data-algorithm="popover" aria-controls="demo-popover" aria-selected="false" tabindex="-1">
+                          <span class="tab-index">11</span>
+                          <span class="tab-copy"><strong class="tab-name">Popover collisions</strong><small>Flip and shift to fit</small></span>
+                        </button>
+            <button class="algorithm-tab" type="button" role="tab" id="tab-rdp" data-algorithm="rdp" aria-controls="demo-rdp" aria-selected="false" tabindex="-1">
+                          <span class="tab-index">12</span>
+                          <span class="tab-copy"><strong class="tab-name">Line simplification</strong><small>Fewer points, same shape</small></span>
+                        </button>
+            <button class="algorithm-tab" type="button" role="tab" id="tab-slicing" data-algorithm="slicing" aria-controls="demo-slicing" aria-selected="false" tabindex="-1">
+                          <span class="tab-index">13</span>
+                          <span class="tab-copy"><strong class="tab-name">Time-slicing</strong><small>Yield to stay responsive</small></span>
+                        </button>
+            <button class="algorithm-tab" type="button" role="tab" id="tab-oklch" data-algorithm="oklch" aria-controls="demo-oklch" aria-selected="false" tabindex="-1">
+                          <span class="tab-index">14</span>
+                          <span class="tab-copy"><strong class="tab-name">OKLCH ramps</strong><small>Even, in-gamut color</small></span>
+                        </button>
+            <button class="algorithm-tab" type="button" role="tab" id="tab-balance" data-algorithm="balance" aria-controls="demo-balance" aria-selected="false" tabindex="-1">
+              <span class="tab-index">15</span>
+              <span class="tab-copy"><strong class="tab-name">Text balancing</strong><small>Even headline lines</small></span>
+            </button>
+            <button class="algorithm-tab" type="button" role="tab" id="tab-masonry" data-algorithm="masonry" aria-controls="demo-masonry" aria-selected="false" tabindex="-1">
+              <span class="tab-index">16</span>
+              <span class="tab-copy"><strong class="tab-name">Masonry layout</strong><small>Shortest column first</small></span>
+            </button>
+            <!-- DEMOS:TABS:END -->
+          </div>
+
+          <div class="panel-current" aria-live="polite">
+            <span>Currently viewing</span>
+            <strong id="summary-title">Levenshtein distance</strong>
+            <p id="summary-description">Measure how many tiny edits separate two words, then turn typos into useful search results.</p>
+          </div>
+        </div>
+      </aside>
+    </main>
+
+    <script src="script.js"></script>
+    <!-- DEMOS:JS:START -->
+    <script src="demos/lis.js"></script>
+    <script src="demos/myers.js"></script>
+    <script src="demos/bezier.js"></script>
+    <script src="demos/popover.js"></script>
+    <script src="demos/rdp.js"></script>
+    <script src="demos/slicing.js"></script>
+    <script src="demos/oklch.js"></script>
+    <script src="demos/balance.js"></script>
+    <script src="demos/masonry.js"></script>
+    <!-- DEMOS:JS:END -->
+  </body>
+</html>

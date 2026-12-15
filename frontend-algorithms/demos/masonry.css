@@ -1,0 +1,33 @@
+/* Algorithm 16: masonry layout */
+.masonry-toolbar { margin-bottom: 16px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; }
+.masonry-strategy { display: flex; flex-wrap: wrap; gap: 4px; padding: 4px; border: 1px solid var(--line); border-radius: 11px; background: var(--cream); }
+.masonry-strategy-button { padding: 7px 10px; border: 0; border-radius: 8px; background: transparent; color: var(--muted); font-size: .72rem; font-weight: 750; }
+.masonry-strategy-button[aria-pressed="true"] { background: var(--ink); color: var(--cream); }
+.masonry-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+.masonry-actions button { padding: 8px 12px; border: 1px solid var(--line); border-radius: 10px; background: var(--cream); color: var(--ink); font-size: .78rem; font-weight: 650; }
+
+.masonry-summary { margin-bottom: 14px; display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: end; gap: 14px; }
+.masonry-columns { width: 120px; height: 46px; display: flex; align-items: flex-end; gap: 3px; padding: 4px; border: 1px solid var(--line); border-radius: 10px; background: var(--cream); }
+.masonry-column-bar { flex: 1; min-height: 2px; border-radius: 2px 2px 0 0; background: var(--ink); transition: height 320ms ease; }
+.masonry-stats { margin: 0; font: .76rem/1.5 ui-monospace, SFMono-Regular, Menlo, monospace; }
+
+.masonry-board { position: relative; min-height: 120px; transition: height 320ms ease; }
+.masonry-card {
+  position: absolute;
+  top: 0;
+  left: 0;
+  padding: 8px 8px 10px;
+  display: grid;
+  gap: 4px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--cream);
+  transition: transform 420ms cubic-bezier(.2, .8, .2, 1);
+}
+.masonry-image { display: grid; place-items: center; border-radius: 8px; color: rgba(17, 26, 24, 0.35); font: 700 1.1rem/1 ui-monospace, SFMono-Regular, Menlo, monospace; }
+.masonry-card strong { font-size: .82rem; }
+.masonry-card small { color: var(--muted); font-size: .74rem; }
+
+@media (prefers-reduced-motion: reduce) {
+  .masonry-card, .masonry-board, .masonry-column-bar { transition: none; }
+}
